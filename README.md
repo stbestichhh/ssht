@@ -1,35 +1,41 @@
 # ssht
 
-A minimal SSH command manager for saving and executing reusable SSH connections, tunnels, and commands. Built with Rust.
+A small personal CLI for saving SSH commands under names and running them without retyping the full command. Built with Rust.
 
-## Overview
+## Usage
 
-`ssht` lets you save frequently used SSH invocations under short, memorable names and run them without retyping the full command.
+Save a command:
 
 ```sh
-# Save a tunnel
 ssht add tunnel_border --command "ssh -f -N -L 3307:db.example.com:3306 border"
-
-# Run it
-ssht tunnel_border
-
-# Save a host connection
-ssht add my_server --host 10.0.0.5
-
-# Connect
-ssht my_server
 ```
 
-The goal is to keep the interface small and predictable while relying on the system's OpenSSH client for SSH functionality.
+Run it:
 
-## Planned features
+```sh
+ssht tunnel_border
+```
 
-- Add, edit, remove, and list profiles
-- Execute a saved profile by name
-- Support SSH connections, tunnels, and custom commands
-- Store configuration locally in a human-readable format
-- Support macOS and Linux
+List and remove saved commands:
+
+```sh
+ssht list
+ssht remove tunnel_border
+```
+
+## Why
+
+This is a personal tool for my own SSH workflow, not a production-ready product or a project aimed at supporting a broad range of users. The focus is on keeping it simple and useful for everyday tasks.
+
+## Scope
+
+- Save commands under memorable names
+- Execute a saved command by name
+- List and remove saved commands
+- Use the system's OpenSSH client
+
+More functionality can be added when I actually need it.
 
 ## Status
 
-Early development. The command-line interface and configuration format are not finalized yet.
+Personal project in early development.
