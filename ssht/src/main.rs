@@ -73,7 +73,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
             let Some(command) = config.commands.get(name) else {
                 eprintln!("Command '{name}' not found");
-                return;
+                return Ok(());
             };
 
             let status = Command::new(&command.program)
