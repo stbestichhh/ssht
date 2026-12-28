@@ -1,5 +1,5 @@
 use serde::{Deserialize, Serialize};
-use std::collections::HashMap;
+use std::collections::BTreeMap;
 use std::fs;
 use std::path::PathBuf;
 
@@ -14,7 +14,7 @@ pub struct SavedCommand {
 
 #[derive(Debug, Serialize, Deserialize, Default)]
 pub struct Config {
-    pub commands: HashMap<String, SavedCommand>,
+    pub commands: BTreeMap<String, SavedCommand>,
 }
 
 impl Config {
@@ -25,26 +25,24 @@ impl Config {
             .join(CONFIG_FILE_NAME)
     }
 
-    pub fn load() -> Self {
+    pub fn load() -> Result<Self, Box<dyn std::error::Error>> {
         let path = Self::config_path();
 
-        let Ok(contents) = fs::read_to_string(path) else {
-            return Config::default();
-        };
-
-        toml::from_str(&contents).unwrap_or_default()
+        match fs::read_to_string(path) {
+            Ok(contents) => Ok(toml::from_str(&contents)?),
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(Self::default()),
+            Err(error) => Err(error.into()),
+        }
     }
 
-    pub fn save(&self) {
+    pub fn save(&self) -> Result<(), Box<dyn std::error::Error>> {
         let path = Self::config_path();
 
-        fs::create_dir_all(path.parent().unwrap())
-            .expect("Could not create config directory");
+        fs::create_dir_all(path.parent().expect("Config path should have a parent"))?;
 
-        let contents = toml::to_string_pretty(self)
-            .expect("Could not serialize config");
+        let contents = toml::to_string_pretty(self)?;
 
-        fs::write(path, contents)
-            .expect("Could not write config file");
+        fs::write(path, contents)?;
+        Ok(())
     }
 }
