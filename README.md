@@ -1,41 +1,43 @@
 # ssht
 
-A small personal CLI for saving SSH commands under names and running them without retyping the full command. Built with Rust.
+A small Rust CLI for saving SSH commands under names and running them without retyping the full command.
+
+## Install from GitHub
+
+Install Rust and Cargo first. Then install `ssht` directly from the `master` branch:
+
+```sh
+cargo install --git https://github.com/stbestichhh/ssht --branch master --locked ssht
+```
+
+Cargo installs the `ssht` executable in its `bin` directory, usually `~/.cargo/bin`. Make sure that directory is on your `PATH`.
+
+The `ssh` executable from OpenSSH must also be available on your `PATH` when you run saved commands.
 
 ## Usage
 
-Save a command:
+Save an SSH command:
 
 ```sh
 ssht add tunnel_border --command "ssh -f -N -L 3307:db.example.com:3306 border"
 ```
 
-Run it:
+Run it by its saved name:
 
 ```sh
 ssht tunnel_border
 ```
 
-List and remove saved commands:
+List, inspect, and remove saved commands:
 
 ```sh
 ssht list
+ssht show tunnel_border
 ssht remove tunnel_border
 ```
 
-## Why
+Run `ssht --help` for the full command list and the path to the config file.
 
-This is a personal tool for my own SSH workflow, not a production-ready product or a project aimed at supporting a broad range of users. The focus is on keeping it simple and useful for everyday tasks.
+## License
 
-## Scope
-
-- Save commands under memorable names
-- Execute a saved command by name
-- List and remove saved commands
-- Use the system's OpenSSH client
-
-More functionality can be added when I actually need it.
-
-## Status
-
-Personal project in early development.
+MIT. See [LICENSE](LICENSE).
