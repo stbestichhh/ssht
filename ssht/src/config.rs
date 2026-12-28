@@ -46,3 +46,30 @@ impl Config {
         Ok(())
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Config;
+
+    #[test]
+    fn parses_saved_profiles_from_toml() {
+        let config: Config = toml::from_str(
+            r#"
+                [commands.prod]
+                program = "ssh"
+                args = ["-p", "2222", "user@example.com"]
+            "#,
+        )
+        .unwrap();
+
+        assert_eq!(config.commands["prod"].program, "ssh");
+        assert_eq!(
+            config.commands["prod"].args,
+            vec![
+                "-p".to_owned(),
+                "2222".to_owned(),
+                "user@example.com".to_owned()
+            ]
+        );
+    }
+}
