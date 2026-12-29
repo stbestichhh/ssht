@@ -41,8 +41,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 return Ok(());
             }
 
-            for name in config.commands.keys() {
-                println!("{name}")
+            for (id, name) in config.commands.keys().enumerate() {
+                println!("{id} {name}")
             }
         },
         Commands::Show { name } => {
@@ -71,7 +71,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 return Ok(());
             };
 
-            let Some(command) = config.commands.get(name) else {
+            let command = name
+                .parse::<usize>()
+                .ok()
+                .and_then(|id| config.commands.keys().nth(id))
+                .and_then(|alias| config.commands.get(alias))
+                .or_else(|| config.commands.get(name));
+
+            let Some(command) = command else {
                 eprintln!("Command '{name}' not found");
                 return Ok(());
             };

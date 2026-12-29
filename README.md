@@ -28,6 +28,14 @@ Run it by its saved name:
 ssht tunnel_border
 ```
 
+Or use its numbered ID from the list:
+
+```sh
+ssht list
+# 0 tunnel_border
+ssht 0
+```
+
 List, inspect, and remove saved commands:
 
 ```sh
@@ -35,6 +43,8 @@ ssht list
 ssht show tunnel_border
 ssht remove tunnel_border
 ```
+
+IDs follow the alphabetical order shown by `ssht list` and can change when aliases are added or removed.
 
 Run `ssht --help` for the full command list and the path to the config file.
 
